@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Admissions — {{ u.name }}{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <p class="eyebrow">Admissions</p>
+  <h1>Apply to {{ u.name }}.</h1>
+  <p class="lede">2025 applications are open. Here's how it works.</p>
+</section>
+
+<section class="section">
+  <div class="steps">
+    <div class="step"><span class="step-n">1</span><h3>Choose a program &amp; campus</h3><p>Pick from {{ stats.programs }}+ programs and any of our {{ stats.campuses }} campuses.</p></div>
+    <div class="step"><span class="step-n">2</span><h3>Submit your application</h3><p>Academic history, a short statement, and references. About 20 minutes.</p></div>
+    <div class="step"><span class="step-n">3</span><h3>Interview</h3><p>A short conversation with faculty, online or on campus.</p></div>
+    <div class="step"><span class="step-n">4</span><h3>Decision &amp; enrol</h3><p>Most decisions arrive within two weeks. Then you're in.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-inner">
+    <h2>Ready to start?</h2>
+    <p>Questions about admissions? Call {{ u.phone }} or email {{ u.email }}.</p>
+    <a class="btn btn-gold" href="{{ url_for('programs') }}">Browse programs</a>
+  </div>
+</section>
+
+{% endblock %}

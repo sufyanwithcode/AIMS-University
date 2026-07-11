@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AIMS University crest">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14406B"/>
+      <stop offset="1" stop-color="#0A2540"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 2 L58 12 V32 C58 48 46 58 32 62 C18 58 6 48 6 32 V12 Z" fill="url(#g)"/>
+  <path d="M32 6 L54 15 V32 C54 45 44 54 32 58 C20 54 10 45 10 32 V15 Z" fill="none" stroke="#E0A22C" stroke-width="1.5"/>
+  <path d="M32 16 L42 42 H36 L34 36 H30 L28 42 H22 Z M31 30 H33 L32 24 Z" fill="#E0A22C"/>
+  <rect x="24" y="45" width="16" height="2.4" rx="1.2" fill="#E0A22C"/>
+</svg>

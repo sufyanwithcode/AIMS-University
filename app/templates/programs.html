@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Programs — {{ u.name }}{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <p class="eyebrow">Programs</p>
+  <h1>What you can study.</h1>
+  <p class="lede">Undergraduate and postgraduate degrees across seven schools.</p>
+</section>
+
+<section class="section">
+  {% for s in schools %}
+  <div class="school-block">
+    <h3>{{ s.school }}</h3>
+    <div class="program-grid">
+      {% for name, desc in s.programs %}
+      <article class="program-card">
+        <h4>{{ name }}</h4>
+        <p>{{ desc }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="band">
+  <div class="band-inner">
+    <h2>Not sure which program fits?</h2>
+    <p>Talk to admissions — call {{ u.phone }} or email {{ u.email }}.</p>
+    <a class="btn btn-gold" href="{{ url_for('contact') }}">Contact admissions</a>
+  </div>
+</section>
+
+{% endblock %}

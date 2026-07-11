@@ -1,0 +1,16 @@
+.git
+.github
+__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+terraform
+ansible
+kubernetes
+jenkins
+monitoring
+docs
+*.md
+.DS_Store
+certs

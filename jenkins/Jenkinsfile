@@ -1,0 +1,81 @@
+// ============================================================
+//  AIMS University Portal — Jenkins CI/CD pipeline
+//  Stages: Checkout -> Test -> Build -> Push -> Deploy
+//
+//  Required Jenkins credentials (Manage Jenkins > Credentials):
+//    - 'ghcr-creds'  : username/password (GitHub username + PAT with write:packages)
+//    - 'kubeconfig'  : secret file (kubeconfig for the target cluster)
+//  Required plugins: Docker Pipeline, Kubernetes CLI, Git.
+// ============================================================
+pipeline {
+  agent any
+
+  environment {
+    REGISTRY   = 'ghcr.io'
+    IMAGE_NAME = 'sufyanwithcode/aims-university-portal'
+    IMAGE_TAG  = "${env.BUILD_NUMBER}"
+  }
+
+  options {
+    timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '15'))
+  }
+
+  stages {
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+
+    stage('Test') {
+      steps {
+        sh '''
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install -q -r app/requirements.txt
+          cd app && python -c "import app; c=app.app.test_client(); \
+            assert c.get('/health').status_code==200; \
+            assert c.get('/').status_code==200; \
+            print('smoke tests passed')"
+        '''
+      }
+    }
+
+    stage('Build image') {
+      steps {
+        sh "docker build -f docker/Dockerfile -t ${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+      }
+    }
+
+    stage('Push image') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'ghcr-creds',
+                          usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
+          sh '''
+            echo "$REG_PASS" | docker login $REGISTRY -u "$REG_USER" --password-stdin
+            docker push $REGISTRY/$IMAGE_NAME:$IMAGE_TAG
+            docker push $REGISTRY/$IMAGE_NAME:latest
+          '''
+        }
+      }
+    }
+
+    stage('Deploy to Kubernetes') {
+      steps {
+        withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
+          sh '''
+            kubectl apply -f kubernetes/
+            kubectl -n aims set image deployment/aims-portal \
+              portal=$REGISTRY/$IMAGE_NAME:$IMAGE_TAG
+            kubectl -n aims rollout status deployment/aims-portal --timeout=120s
+          '''
+        }
+      }
+    }
+  }
+
+  post {
+    success { echo "✅ Deployed ${IMAGE_NAME}:${IMAGE_TAG}" }
+    failure { echo '❌ Pipeline failed — check the stage logs above.' }
+    always  { sh 'docker logout ${REGISTRY} || true' }
+  }
+}

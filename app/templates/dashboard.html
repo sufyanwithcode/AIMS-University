@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — {{ u.name }}{% endblock %}
+{% block content %}
+
+<section class="section">
+  <div class="dash-head">
+    <div>
+      <p class="eyebrow">Student Portal</p>
+      <h1>Welcome back, {{ student.name.split(' ')[0] }}.</h1>
+      <p class="muted">{{ student.id }} · {{ student.program }} · {{ student.campus }} · Year {{ student.year }}</p>
+    </div>
+    <a class="btn btn-ghost" href="{{ url_for('logout') }}">Sign out</a>
+  </div>
+
+  <div class="dash-grid">
+    <div class="dash-tile"><span class="dash-num">5</span><span>Courses this term</span></div>
+    <div class="dash-tile"><span class="dash-num">3.7</span><span>Current GPA</span></div>
+    <div class="dash-tile"><span class="dash-num">86%</span><span>Attendance</span></div>
+    <div class="dash-tile"><span class="dash-num">15</span><span>Credits enrolled</span></div>
+  </div>
+
+  <h3 class="mt">Student directory</h3>
+  <form class="roster-toolbar" method="get" action="{{ url_for('dashboard') }}">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search by name, ID, program, or campus…">
+    <span class="count"><strong>{{ '{:,}'.format(total) }}</strong> students{% if q %} match “{{ q }}”{% else %} enrolled{% endif %}</span>
+  </form>
+  <table class="roster">
+    <thead><tr><th>Student ID</th><th>Name</th><th>Program</th><th>Campus</th><th>Year</th></tr></thead>
+    <tbody>
+      {% for s in rows %}
+      <tr {% if s.id == student.id %}class="me"{% endif %}>
+        <td>{{ s.id }}</td><td>{{ s.name }}</td><td>{{ s.program }}</td><td>{{ s.campus }}</td><td>{{ s.year }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="muted">No students match “{{ q }}”.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="pager">
+    {% if page > 1 %}<a href="{{ url_for('dashboard', page=page-1, q=q) }}">← Prev</a>{% else %}<span class="pg-disabled">← Prev</span>{% endif %}
+    <span class="muted">Page {{ page }} of {{ pages }}</span>
+    {% if page < pages %}<a href="{{ url_for('dashboard', page=page+1, q=q) }}">Next →</a>{% else %}<span class="pg-disabled">Next →</span>{% endif %}
+  </div>
+  <p class="muted small mt">Sample directory of {{ '{:,}'.format(stats.students) }} students — generated for the demo.</p>
+</section>
+
+{% endblock %}

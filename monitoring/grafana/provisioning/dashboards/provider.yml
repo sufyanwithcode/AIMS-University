@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: 'AIMS dashboards'
+    orgId: 1
+    folder: 'AIMS University'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}About — {{ u.name }}{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <p class="eyebrow">About</p>
+  <h1>A British university, built for a global world.</h1>
+</section>
+
+<section class="section prose">
+  <p>{{ u.name }} was founded in the United Kingdom on a simple idea: that a rigorous education
+     in the fundamentals, paired with hands-on practice, prepares graduates to lead in any field
+     they choose. From our Global HQ in London, we now teach across {{ stats.campuses }} campuses
+     in {{ stats.countries }} countries — including a long-established campus in Karachi —
+     bringing together students and faculty from around the world.</p>
+
+  <div class="two-col">
+    <div>
+      <h3>Our mission</h3>
+      <p>To advance innovation, minds, and science by making an excellent, practice-driven
+         education accessible to ambitious students everywhere.</p>
+    </div>
+    <div>
+      <h3>Our approach</h3>
+      <p>Small classes, real projects, and global mobility. Students can move between campuses
+         and graduate ready to work anywhere.</p>
+    </div>
+  </div>
+
+  <h3>By the numbers</h3>
+  <ul class="fact-list">
+    <li><strong>{{ stats.programs }}+</strong> undergraduate and postgraduate programs across seven schools.</li>
+    <li><strong>{{ stats.campuses }}</strong> campuses across {{ stats.countries }} countries, with our Global HQ in London, UK.</li>
+    <li><strong>{{ '{:,}'.format(stats.students) }}+</strong> students enrolled across the network.</li>
+    <li><strong>92%</strong> of graduates placed within six months.</li>
+  </ul>
+</section>
+
+{% endblock %}

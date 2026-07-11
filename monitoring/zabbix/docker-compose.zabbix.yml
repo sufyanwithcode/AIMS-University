@@ -1,0 +1,57 @@
+# ============================================================
+#  Zabbix monitoring stack (optional, run separately)
+#
+#    docker compose -f docker/docker-compose.yml up -d          # app + Prometheus/Grafana
+#    docker compose -f monitoring/zabbix/docker-compose.zabbix.yml up -d
+#
+#  Zabbix web UI:  http://localhost:8081   (Admin / zabbix)
+#  Zabbix is kept separate because it ships its own database and
+#  is heavier than the Prometheus/Grafana stack.
+# ============================================================
+name: aims-zabbix
+
+services:
+  zabbix-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: zabbix_pwd
+      POSTGRES_DB: zabbix
+    volumes:
+      - zbx_db:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql:alpine-6.4-latest
+    environment:
+      DB_SERVER_HOST: zabbix-db
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: zabbix_pwd
+      POSTGRES_DB: zabbix
+    ports: ["10051:10051"]
+    depends_on: [zabbix-db]
+    restart: unless-stopped
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-6.4-latest
+    environment:
+      DB_SERVER_HOST: zabbix-db
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: zabbix_pwd
+      POSTGRES_DB: zabbix
+      ZBX_SERVER_HOST: zabbix-server
+      PHP_TZ: Asia/Karachi
+    ports: ["8081:8080"]
+    depends_on: [zabbix-server]
+    restart: unless-stopped
+
+  # Agent that reports the host's own metrics to the Zabbix server.
+  zabbix-agent:
+    image: zabbix/zabbix-agent:alpine-6.4-latest
+    environment:
+      ZBX_HOSTNAME: aims-local
+      ZBX_SERVER_HOST: zabbix-server
+    restart: unless-stopped
+
+volumes:
+  zbx_db:

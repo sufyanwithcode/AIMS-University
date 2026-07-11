@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Student Portal — {{ u.name }}{% endblock %}
+{% block content %}
+
+<section class="portal-page">
+  <div class="portal-card">
+    <img src="{{ url_for('static', filename='img/crest.svg') }}" alt="" width="52" height="52">
+    <h1>Student Portal</h1>
+    <p class="muted">Sign in to view your enrolment, courses, and results.</p>
+    <form method="post" action="{{ url_for('portal') }}">
+      <label>Student ID<input type="text" name="student_id" placeholder="AIMS-2025-001" required></label>
+      <label>Password<input type="password" name="password" placeholder="demo" required></label>
+      <button class="btn btn-gold btn-block" type="submit">Sign in</button>
+    </form>
+    <p class="portal-hint">Demo login — ID <code>AIMS-2025-001</code>, password <code>demo</code></p>
+  </div>
+</section>
+
+{% endblock %}

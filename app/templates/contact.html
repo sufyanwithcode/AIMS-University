@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Contact — {{ u.name }}{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <p class="eyebrow">Contact</p>
+  <h1>Get in touch.</h1>
+</section>
+
+<section class="section contact-layout">
+  <div class="contact-cards">
+    <div class="contact-card">
+      <h3>Global HQ — London <span class="hq-tag">HQ</span></h3>
+      <p class="muted">{{ u.hq }}</p>
+      <p><a href="tel:{{ u.phone|replace('-','') }}">{{ u.phone }}</a></p>
+    </div>
+    {% set karachi = campuses | selectattr('city', 'equalto', 'Karachi') | first %}
+    <div class="contact-card">
+      <h3>Karachi Campus</h3>
+      <p class="muted">Phase 6, DHA, Karachi, Pakistan</p>
+      <p><a href="tel:{{ karachi.phone|replace('-','') }}">{{ karachi.phone }}</a></p>
+    </div>
+    <div class="contact-card">
+      <h3>Email</h3>
+      <p><a href="mailto:{{ u.email }}">{{ u.email }}</a></p>
+      <p class="muted small">See all {{ stats.campuses }} campuses on the <a href="{{ url_for('campuses') }}">Campuses</a> page.</p>
+    </div>
+  </div>
+
+  <form class="contact-form" onsubmit="return AIMS.fakeSubmit(event)">
+    <h3>Send a message</h3>
+    <label>Full name<input type="text" name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn btn-gold" type="submit">Send message</button>
+    <p class="form-note" id="form-note" hidden>Thanks — we'll be in touch shortly.</p>
+  </form>
+</section>
+
+{% endblock %}

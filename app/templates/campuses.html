@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Campuses — {{ u.name }}{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <p class="eyebrow">Global network</p>
+  <h1>{{ stats.campuses }} campuses. {{ stats.countries }} countries.</h1>
+  <p class="lede">Our Global HQ is in London. Study close to home, or transfer between campuses
+     as part of your degree.</p>
+</section>
+
+<section class="section">
+  {% for region, items in grouped %}
+  <div class="campus-region">
+    <h3>{{ region }} <span class="rc">{{ items|length }} campuses</span></h3>
+    <div class="campus-grid">
+      {% for c in items %}
+      <div class="campus-card{% if c.hq %} hq{% endif %}">
+        <div class="city">{{ c.city }}{% if c.hq %}<span class="hq-tag">Global HQ</span>{% endif %}</div>
+        <div class="country">{{ c.country }}</div>
+        {% if c.phone %}<div class="cphone"><a href="tel:{{ c.phone|replace('-','') }}">{{ c.phone }}</a></div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+{% endblock %}

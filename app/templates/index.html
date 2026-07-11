@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">United Kingdom · {{ stats.campuses }} campuses across {{ stats.countries }} countries</p>
+    <h1>Where curiosity<br>becomes <em>capability.</em></h1>
+    <p class="lede">Founded in the United Kingdom, {{ u.name }} educates the engineers, scientists,
+       clinicians, and leaders shaping what comes next — across a global network of campuses,
+       grounded in fundamentals and taught for the real world.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="{{ url_for('programs') }}">Explore programs</a>
+      <a class="btn btn-ghost" href="{{ url_for('campuses') }}">Our campuses →</a>
+    </div>
+  </div>
+  <div class="hero-figure" aria-hidden="true">
+    <img src="{{ url_for('static', filename='img/campus.svg') }}" alt="">
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><span class="stat-num">{{ stats.programs }}+</span><span class="stat-label">Degree programs</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.campuses }}</span><span class="stat-label">Campuses worldwide</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.countries }}</span><span class="stat-label">Countries</span></div>
+  <div class="stat"><span class="stat-num">{{ '{:,}'.format(stats.students) }}+</span><span class="stat-label">Students enrolled</span></div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <p class="eyebrow">Schools &amp; Faculties</p>
+    <h2>Seven schools. Forty-plus programs.</h2>
+    <p class="muted">From computing and engineering to medicine, law, and the arts — study the
+       fundamentals with faculty who have shipped the things they teach.</p>
+  </div>
+  <div class="program-grid">
+    {% for s in schools %}
+    <article class="program-card">
+      <h4>{{ s.school }}</h4>
+      <p>{{ s.programs|length }} programs — including {{ s.programs[0][0] }}.</p>
+    </article>
+    {% endfor %}
+  </div>
+  <div style="margin-top:1.6rem"><a class="btn btn-ghost" href="{{ url_for('programs') }}">See all programs →</a></div>
+</section>
+
+<section class="band">
+  <div class="band-inner">
+    <h2>Admissions are open for 2025</h2>
+    <p>Applications take about 20 minutes. No fee to start.</p>
+    <a class="btn btn-gold" href="{{ url_for('admissions') }}">Start your application</a>
+  </div>
+</section>
+
+{% endblock %}

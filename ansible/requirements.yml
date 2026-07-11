@@ -1,0 +1,7 @@
+---
+# Install with:  ansible-galaxy collection install -r requirements.yml
+# Provides the `community.general.ufw` module used by the playbook.
+# (The full `ansible` package bundles this; `ansible-core` alone does not.)
+collections:
+  - name: community.general
+    version: ">=8.0.0"
